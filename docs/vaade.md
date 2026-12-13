@@ -1,8 +1,8 @@
-[Üldmõisted](README.md) | [Select laused](select.md) | [Kodutöö-keys](keys.md) | [Protseduurid](protseduur.md) | [Kasutaja loomine SQL Server](kasutaja.md) | [Kasutaja loomine XAMPP-is](kasutaja_xamp.md) | [Triggerid](triger.md)
+# SQL-vaated
 
+**Eesmärk:** selgitada vaate olemust ja näidata selle loomist, pärimist ning eemaldamist SQL Serveris.
 
-
-# SQL Vaated (Views)
+Lihtsam päringu- ja vaatenäide on lehel [SELECT-päringud ja vaated](select.md).
 
 Vaade (View) on virtuaalne tabel, mille sisu põhineb SQL-i päringu (`SELECT`) tulemusel. Vaade ise ei sisalda andmeid – andmed loetakse reaalajas alustabelitest sellel hetkel, kui vaadet päritakse.
 
@@ -22,8 +22,9 @@ FROM tabeli_nimi
 WHERE tingimus;
 ```
 
-# Näide 1: Lihtne vaade
-Oletame, et sul on tabel kasutajad ja sa tahad näha ainult aktiivseid kasutajaid:
+## Näide: lihtne vaade
+
+Oletame, et tabelis `kasutajad` soovitakse kuvada ainult aktiivseid kasutajaid.
 
 ```sql
 CREATE VIEW AktiivsedKasutajad AS
@@ -39,16 +40,20 @@ Nüüd saad seda vaadet pärida täpselt nagu tavalist tabelit
 SELECT * FROM AktiivsedKasutajad;
 ```
 
-# Vaate kustutamine
-Kui sul pole vaadet enam vaja, saad selle eemaldada käruga DROP VIEW:
+## Vaate kustutamine
+
+Kasuta `DROP VIEW`-i, kui vaadet enam vaja ei ole.
 
 
 ```sql
 DROP VIEW vaate_nimi;
 ```
 
-# päris näide 
-```
+## Näide: aktiivsed IT-töötajad
+
+Järgmine terviklik SQL Serveri näide loob töötajate tabeli, lisab näidisandmed ja kuvab aktiivsed IT-osakonna töötajad.
+
+```sql
 -- Create the database
 CREATE DATABASE ronDB;
 GO
@@ -78,7 +83,7 @@ GO
 -- ========================================================
 
 INSERT INTO Employees (FirstName, LastName, Department, Salary, Status)
-VALUES 
+VALUES
 ('Alice', 'Smith', 'IT', 85000.00, 'Active'),
 ('Bob', 'Jones', 'HR', 60000.00, 'Terminated'),
 ('Charlie', 'Brown', 'IT', 90000.00, 'Active'),
@@ -92,15 +97,15 @@ GO
 -- ========================================================
 
 CREATE VIEW v_ActiveITEmployees AS
-SELECT 
-    EmployeeID, 
-    FirstName, 
-    LastName, 
+SELECT
+    EmployeeID,
+    FirstName,
+    LastName,
     Department
-FROM 
+FROM
     Employees
-WHERE 
-    Status = 'Active' 
+WHERE
+    Status = 'Active'
     AND Department = 'IT';
 GO
 
@@ -115,13 +120,13 @@ SELECT * FROM Employees;
 -- Look at your filtered view
 SELECT * FROM v_ActiveITEmployees;
 ```
-tavaline vaade
+Algandmed töötajate tabelis:
 
 
 <img width="516" height="415" alt="{C65B8509-122C-4D37-A154-2CB8E8557641}" src="https://github.com/user-attachments/assets/0725c9b0-e30c-419b-8874-4159fdc6860c" />
 
 
-filteeritud vaade ehk meie vaade, mis tahtsime saada
+Filtreeritud vaate tulemus:
 
 
 <img width="438" height="294" alt="{0143A448-F094-4B07-8AC4-10B323E207AD}" src="https://github.com/user-attachments/assets/eed6960d-4a11-459d-9947-82a4f6cd8fa1" />

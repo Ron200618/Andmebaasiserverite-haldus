@@ -1,12 +1,14 @@
-[Üldmõisted](README.md) | [Vaated](vaade.md) | [Kodtöö-keys](keys.md) | [Protseduurid](protseduur.md) | [Kasutaja loomine SQL Server](kasutaja.md) | [Kasutaja loomine XAMPP-is](kasutaja_xamp.md) | [Triggerid](triger.md)
+# SELECT-päringud ja vaated
 
+**Eesmärk:** luua autode näidistabel ja harjutada andmete sisestamist, päringute filtreerimist, järjestamist, grupeerimist ning vaate kasutamist SQL Serveris.
 
+Põhjalikumad vaatenäited on lehel [Vaated](vaade.md). Üldine ülevaade on [portfoolio avalehel](../README.md).
 
-
+## Andmebaas ja näidisandmed
 
 <img width="1595" height="512" alt="{0BEC033B-7EAD-4859-8038-691F2A72B2B7}" src="https://github.com/user-attachments/assets/2c660aa1-3b13-4781-a7fd-53eb9167ac96" />
 
-```
+```sql
 create database lubek;
 use lubek;
 create table auto(
@@ -74,7 +76,7 @@ insert into auto (autonumber, mark, mudell, v_aasta, varv, hind) values ('888R1J
 ```
 
 
-```SQL
+```sql
 -- näita kõik
 Select * from auto;
 -- näita ainult mark,mudel ja hind
@@ -107,7 +109,7 @@ order by hind DESC;
 
 <img width="324" height="387" alt="{972D9C15-A5E4-49BD-8AC3-CC6E07F98611}" src="https://github.com/user-attachments/assets/b13b132f-8db0-4425-9abd-30c5c58352d0" />
 
-```SQL
+```sql
 --vaade loomine -VIEW
 CREATE VIEW pontiacAutod
 AS

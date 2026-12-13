@@ -1,12 +1,26 @@
-[Üldmõisted](README.md) | [Select laused](select.md) | [Vaated](vaade.md) | [Protseduurid](protseduur.md) | [Kasutaja loomine SQL Server](kasutaja.md) | [Kasutaja loomine XAMPP-is](kasutaja_xamp.md) | [Triggerid](triger.md)
+# Andmebaasi võtmed
 
+**Eesmärk:** kirjeldada relatsioonilistes tabelites kasutatavaid võtmeid ja nende rolli ridade tuvastamisel ning tabelite sidumisel.
 
+Näited keskenduvad mõistetele; praktilisi tabeli loomise lauseid vaata [SQL-skriptidest](../sql-scripts/).
 
+## Võtmete näide SQL-is
 
+```sql
+CREATE TABLE Kategooria (
+    kategooria_id INT PRIMARY KEY,
+    nimi VARCHAR(50) UNIQUE NOT NULL
+);
 
-## „Andmebaasi võtmed (Keys)“
+CREATE TABLE Toode (
+    toode_id INT PRIMARY KEY,
+    kategooria_id INT,
+    CONSTRAINT FK_Toode_Kategooria
+        FOREIGN KEY (kategooria_id) REFERENCES Kategooria(kategooria_id)
+);
+```
 
-# Primary Key
+## Primaarvõti (Primary Key)
 Definitsioon: Unikaalne number, millega saab ühendata teiste tabelitega ja veergudega.
 
 
@@ -18,7 +32,7 @@ Erinevus: Tabelis saab olla ainult üks peavõti. See ei tohi kunagi sisaldada t
 <img width="235" height="39" alt="Screenshot 2026-05-31 at 21 26 41" src="https://github.com/user-attachments/assets/28996520-8f9f-4418-94af-4eda94b46513" />
 
 
-# Foreign Key
+## Välisvõti (Foreign Key)
 Definitsioon: Veerg, mis ühendab tabeli teise tabeli peavõtmega, et luua seoseid.
 
 
@@ -31,7 +45,7 @@ Erinevus: Erinevalt peavõtmest võib välisvõti sisaldada korduvaid väärtusi
 
 
 
-# Unique Key
+## Unikaalne võti (Unique Key)
 Definitsioon: Piirang, mis tagab, et kõik väärtused veerus on unikaalsed
 
 
@@ -44,7 +58,7 @@ Erinevus: Erinevalt peavõtmest võib unikaalne võti sisaldada NULL väärtust 
 
 
 
-# Simple Key
+## Lihtvõti (Simple Key)
 Definitsioon: Võti (olgu see Primary, Foreign või Unique), mis koosneb ainult ühest ainukesest veerust
 
 
@@ -56,7 +70,7 @@ Erinevus: See ei vaja oma funktsiooni täitmiseks enda kõrvale ühtegi teist ve
 
 
 
-# Composite Key/Compound key
+## Liitvõti (Composite/Compound Key)
 Definitsioon: Võti, mis koosneb kahest või enamast veerust, et tagada rea unikaalsus
 
 
@@ -69,7 +83,7 @@ Erinevus: Koosneb alati mitmest veerust, mis võivad viidata ka erinevatele tabe
 
 
 
-# Superkey
+## Ülemvõti (Superkey)
 Definitsioon: Mis tahes veerg või veergude kombinatsioon, mis tagab tabelis read oleksid unikaalsed. Võib sisaldada üleliigseid veerge, mis pole unikaalsuseks vaja.
 
 
@@ -84,7 +98,7 @@ Erinevus: Erineb kandidaatvõtmest selle poolest, et ei pea olema minimaalne. Ku
 SQL Näide: (Teoreetiline näide: tabelis Tootajad on ülemvõtmeks kombinatsioon (AutoID, AutoKategooriaID)
 
 
-# Candidate key
+## Kandidaatvõti (Candidate Key)
 Definitsioon: Minimaalne võimalik ülemvõti veerg või grupp, mis tuvastab rea ilma liigsete andmeteta
 
 
@@ -102,7 +116,7 @@ Isikudkood on Kandidaatvõti, mis on ALTERNATIIVVÕTI (Alternate Key)
 
 
 
-# Key Alternate Key
+## Alternatiivvõti (Alternate Key)
 Definitsioon: Kandidaatvõti, mida ei valitud tabeli peavõtmeks
 
 
@@ -116,7 +130,7 @@ SQL Näide: (Kui AutoID on peavõti, siis Isikukood on alternatiivvõti).
 
 
 
-# allikad
+## Allikad
 https://en.wikipedia.org/wiki/Primary_key#Notes
 
 

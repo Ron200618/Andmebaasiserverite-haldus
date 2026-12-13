@@ -1,3 +1,11 @@
+# SQL-i küsimuste harjutus
+
+**Eesmärk:** koondada andmebaasiharjutuse ekraanipildid, sh tabelite loomise ja DML-i (andmete lisamise, muutmise ning kustutamise) ülesanded.
+
+See materjal on pildipõhine ega sisalda eraldi kopeeritavaid SQL-koodiplokke. Teemade tekstilised näited on [SELECT-juhendis](select.md) ja [andmebaasi alustes](andmebaasi-alused.md).
+
+## Ülesande ekraanipildid
+
 <img width="1190" height="322" alt="{7835E40D-53E5-4BF1-A190-F77336E3D05C}" src="https://github.com/user-attachments/assets/209bc037-de40-4368-a73b-523d238da21e" />
 
 
@@ -32,7 +40,7 @@
 
 <img width="1228" height="329" alt="{34DAAA37-3A18-45E9-9B1C-76DEEA0188A9}" src="https://github.com/user-attachments/assets/c62d8231-e4df-403d-90f3-15c8933142c8" />
 
--- DML
+## DML
 
 <img width="735" height="247" alt="{90867102-9BE1-4E35-AB3A-3604F34830C4}" src="https://github.com/user-attachments/assets/69a164a8-3ab0-44d4-9ed8-a2cee47fca28" />
 

@@ -1,8 +1,12 @@
-[Üldmõisted](README.md) | [Select laused](select.md) | [Vaated](vaade.md) | [Kodutöö-keys](keys.md) | [Kasutaja loomine SQL Server](kasutaja.md) | [Kasutaja loomine XAMPP-is](kasutaja_xamp.md) | [Triggerid](triger.md)
+# Salvestatud protseduurid
 
+**Eesmärk:** näidata SQL Serveri protseduure, mis lisavad andmeid, tagastavad väljundparameetreid, muudavad tabeli struktuuri või esitavad arvutatud tulemusi.
 
-# Protseduur andmete lisamiseks 
-```
+Kõik näited on mõeldud SQL Serverile. Protseduuride kasutamist kajastab ka [praktiline ülesanne](too.md).
+
+## Andmete lisamine
+
+```sql
 CREATE PROCEDURE lisaToode
     @nimetus varchar(20),
     @tootja varchar(20),
@@ -16,21 +20,23 @@ BEGIN
     SELECT * FROM toode;
 END;
 ```
-# OUTPUT parameetrid (min ja max väärtus)
-```
+## Väljundparameetrid: minimaalne ja maksimaalne väärtus
+
+```sql
 CREATE PROCEDURE minmaxHind
     @minHind MONEY OUTPUT,
     @maxHind MONEY OUTPUT
 AS
 BEGIN
-    SELECT 
+    SELECT
         @minHind = MIN(toodeHind),
         @maxHind = MAX(toodeHind)
     FROM toode;
 END;
 ```
-# Dünaamiline SQL protseduuris (ALTER TABLE)
-```
+## Dünaamiline SQL tabeli muutmiseks
+
+```sql
 CREATE PROCEDURE muudatus
     @tegevus varchar(10),
     @tabelinimi varchar(25),
@@ -40,11 +46,11 @@ AS
 BEGIN
     DECLARE @sqltegevus varchar(max);
 
-    SET @sqltegevus = CASE 
-        WHEN @tegevus = 'add' THEN 
+    SET @sqltegevus = CASE
+        WHEN @tegevus = 'add' THEN
             CONCAT('ALTER TABLE ', @tabelinimi, ' ADD ', @veerunimi, ' ', @tyyp)
 
-        WHEN @tegevus = 'drop' THEN 
+        WHEN @tegevus = 'drop' THEN
             CONCAT('ALTER TABLE ', @tabelinimi, ' DROP COLUMN ', @veerunimi)
     END;
 
@@ -52,9 +58,11 @@ BEGIN
     EXEC (@sqltegevus);
 END;
 ```
-# Protseduur veeru lisamiseks või kustutamiseks 
- Protseduur, mis kuvab toodete nime, hinna ja lisab automaatselt hinnangu
-```
+## Veeru lisamine või kustutamine
+
+See näide kasutab dünaamilist SQL-i tabeli struktuuri muutmiseks.
+
+```sql
 CREATE PROCEDURE muudatus
     @tegevus varchar(10),
     @tabelinimi varchar(25),
@@ -64,11 +72,11 @@ AS
 BEGIN
     DECLARE @sqltegevus varchar(max);
 
-    SET @sqltegevus = CASE 
-        WHEN @tegevus = 'add' THEN 
+    SET @sqltegevus = CASE
+        WHEN @tegevus = 'add' THEN
             CONCAT('ALTER TABLE ', @tabelinimi, ' ADD ', @veerunimi, ' ', @tyyp)
 
-        WHEN @tegevus = 'drop' THEN 
+        WHEN @tegevus = 'drop' THEN
             CONCAT('ALTER TABLE ', @tabelinimi, ' DROP COLUMN ', @veerunimi)
     END;
 
@@ -77,26 +85,28 @@ BEGIN
 END;
 
 ```
-# Protseduur, mis kuvab toodete nime, hinna ja lisab automaatselt hinnangu
-kui hind < 2 → "soodne"
-muidu → "kallis"
-```
+## Toodete hinnakategooria kuvamine
+
+Protseduur liigitab tooted hinnaväärtuse põhjal soodsaks või kalliks.
+
+```sql
 CREATE PROCEDURE kuvaTootedHinnaKategooriaga
 AS
 BEGIN
-    SELECT 
+    SELECT
         toodeNimi,
         toodeHind,
-        CASE 
+        CASE
             WHEN toodeHind < 2 THEN 'soodne'
             ELSE 'kallis'
         END AS hinnaKategooria
     FROM toode;
 END;
 ```
-Tähtsad mõisted
-@parameeter – sisendväärtus protseduurile
-OUTPUT – tagastatav väärtus
-EXEC – protseduuri käivitamine
-Dünaamiline SQL – SQL käsk, mis luuakse stringina
-ALTER TABLE – tabeli muutmine
+## Olulised mõisted
+
+- `@parameeter` – protseduuri sisendväärtus.
+- `OUTPUT` – väljundparameetri märksõna.
+- `EXEC` – protseduuri käivitamine.
+- Dünaamiline SQL – stringina koostatud SQL-käsk.
+- `ALTER TABLE` – tabeli struktuuri muutmine.

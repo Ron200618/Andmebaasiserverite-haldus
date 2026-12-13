@@ -1,3 +1,10 @@
+# Praktiline SQL Serveri ülesanne: kliendid, ostud ja tooted
+
+**Eesmärk:** luua kliendi-, ostu- ja tootetabelid ning harjutada nende andmetega õiguste, trigerite, protseduuride ja vaadete abil. Allolev skript sisaldab ülesande SQL-lahendust.
+
+**Andmebaasimootor:** Microsoft SQL Server.
+
+```sql
 -- ül 1
 
 create database test1235;
@@ -61,7 +68,7 @@ GETDATE(),
 CONCAT('vana andmed:',
 deleted.kliendi_id,', ',deleted.toote_id,
 ' ||| uued andmed: ',
-inserted.kliendi_id, ', ' ,inserted.toote_id) 
+inserted.kliendi_id, ', ' ,inserted.toote_id)
 FROM deleted inner join inserted
 on deleted.ID=inserted.ID;
 
@@ -97,16 +104,16 @@ GETDATE(),
 CONCAT('vana andmed:',
 deleted.kliendi_id,', ',deleted.toote_id,
 ' ||| uued andmed: ',
-inserted.kliendi_id, ', ' ,inserted.toote_id) 
+inserted.kliendi_id, ', ' ,inserted.toote_id)
 FROM deleted inner
 join inserted on deleted.ID=inserted.ID;
 
 
-INSERT INTO Ost (kliendi_id, toote_id) 
+INSERT INTO Ost (kliendi_id, toote_id)
 VALUES (1, 2);
 
-UPDATE ost 
-SET toote_id = 1 
+UPDATE ost
+SET toote_id = 1
 WHERE ID = 14;
 
 select * from logi
@@ -185,7 +192,7 @@ CREATE PROCEDURE Tootekogused
 	@piirang int
 AS
 BEGIN
-    SELECT 
+    SELECT
         tootenimi,
         ühikudhind,
 		ühik
@@ -209,7 +216,7 @@ CREATE PROCEDURE ÜhikuhinnaLoogika
 	@limit INT
 AS
 BEGIN
-    SELECT 
+    SELECT
         tootenimi,
         ühikudhind,
 		ühik,
@@ -234,11 +241,11 @@ CREATE PROCEDURE Veeru_lisamine
 AS
 BEGIN
     DECLARE @sqltegevus varchar(max);
-    SET @sqltegevus = CASE 
-        WHEN @tegevus = 'add' THEN 
+    SET @sqltegevus = CASE
+        WHEN @tegevus = 'add' THEN
             CONCAT('ALTER TABLE ', @tabelinimi, ' ADD ', @veerunimi, ' ', @tyyp)
 
-        WHEN @tegevus = 'drop' THEN 
+        WHEN @tegevus = 'drop' THEN
             CONCAT('ALTER TABLE ', @tabelinimi, ' DROP COLUMN ', @veerunimi)
     END;
 
@@ -263,7 +270,7 @@ SELECT tootenimi, ühikudhind, ühik, ost.toote_id
 FROM
 	toode
 	inner join ost on toode.ID = ost.toote_id
-WHERE 
+WHERE
     Tootenimi like 'Samsung';
 
 
@@ -279,7 +286,7 @@ SELECT eesnimi
 FROM
 	Klient
 	inner join ost on kliendi_ID = ost.kliendi_ID
-WHERE 
+WHERE
     eesnimi like 'R%';
 
 
@@ -295,7 +302,7 @@ SELECT pereimi
 FROM
 	Klient
 	inner join ost on kliendi_ID = ost.kliendi_ID
-WHERE 
+WHERE
     pereimi like 'L%';
 
 drop view L_perenimi_Otsimine
@@ -308,10 +315,11 @@ AS
 SELECT pereimi, eesnimi
 FROM
 	Klient
-WHERE 
+WHERE
 	pereimi in  ('Mets', 'Randma', 'Itoshi', 'Org' ) or
 	eesnimi in ('Ron', 'Siim', 'Karl')
 
 select * from Tüüpiline_eesti_perenimed
 select * from klient
 drop view  Tüüpiline_eesti_perenimed
+```

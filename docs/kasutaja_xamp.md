@@ -1,9 +1,10 @@
-[Üldmõisted](README.md) | [Select laused](select.md) | [Vaated](vaade.md) | [Kodutöö-keys](keys.md) | [Protseduurid](protseduur.md) | [Kasutaja loomine SQL Server](kasutaja.md) | [Triggerid](triger.md)
+# XAMPP-i kasutajaõiguste harjutus
 
+**Eesmärk:** dokumenteerida XAMPP-i/phpMyAdmini kasutajaõiguste ja nende kontrollimise praktiline harjutus ekraanipiltide abil.
 
+Sellel lehel pole tekstina SQL-käske; pildid näitavad kasutajaliidese töövoogu. SQL Serveri õiguste juhendi leiad lehelt [Kasutajad ja õigused](kasutaja.md).
 
-
-
+## Ekraanipildid
 
 <img width="115" height="47" alt="{01A39DE7-1831-44C6-B65C-52698266134C}" src="https://github.com/user-attachments/assets/aa230df1-396c-4b90-b363-6dee097d7b00" />
 

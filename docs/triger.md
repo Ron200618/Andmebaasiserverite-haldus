@@ -1,15 +1,12 @@
-[Üldmõisted](README.md) | [Select laused](select.md) | [Vaated](vaade.md) | [Kodtöö-keys](keys.md) | [Protseduurid](protseduur.md) | [Kasutaja loomine SQL Server](kasutaja.md) | [Kasutaja loomine XAMPP-is](kasutaja_xamp.md)
+# Trigerid
 
+**Eesmärk:** näidata, kuidas SQL Serveri trigerid reageerivad `INSERT`, `UPDATE` ja `DELETE` sündmustele ning kirjutavad muudatused logitabelisse. Lehe lõpus on MariaDB/XAMPP-i ekraanipiltidega osa.
 
+Triger on andmebaasiobjekt, mis käivitub tabeli või vaate andmete muutmisel. Käesoleva lehe SQL-koodinäited on mõeldud SQL Serverile, välja arvatud selgelt XAMPP-ile viitavad ekraanipildid.
 
+## Eeltöö: andmebaas ja logitabel
 
-## Triger - trigger - päästik
-## trigger - andmebaasi objekt, mis käivitub automaatselt, kui toimub teatud sündmus (nt INSERT, UPDATE, DELETE)
-triggerite loomine - automatseerib protsessid SQL Serveris
-Lisaks sellega saab vaatada sündmusi SQL
-
-Tabelid, mis tuleb luua enne trigerit!
-```SQL
+```sql
 Create database trigerLogitpe24
 
 use trigerLogitpe24
@@ -57,7 +54,7 @@ select * from logi;
 ```
 
 ```sql
---2. DELETE Triger - jälgib kustutamine tabelis linnad 
+--2. DELETE Triger - jälgib kustutamine tabelis linnad
 --ja teeb vastava kirje logi tabelisse.
 
 create trigger linnaKustutamine
@@ -95,7 +92,7 @@ GETDATE(),
 CONCAT('vana andmed:',
 deleted.linnanimi,', ',deleted.maakond, ', ' ,deleted.rahvaarv,
 ' ||| uued andmed: ',
-inserted.linnanimi, ', ' ,inserted.maakond,', ', inserted.rahvaarv) 
+inserted.linnanimi, ', ' ,inserted.maakond,', ', inserted.rahvaarv)
 FROM deleted inner join inserted
 on deleted.linnId=inserted.linnId;
 
@@ -284,7 +281,7 @@ Kontroll
 
 <img width="703" height="68" alt="{9B541247-0790-4DA3-82BC-63C5547B1A3C}" src="https://github.com/user-attachments/assets/5e9fbda3-519e-40d3-b799-b8ec65c123db" />
 
-# kasutaja õigused ja selle testimine 
+# kasutaja õigused ja selle testimine
 
 <img width="628" height="404" alt="{A589165D-CD2C-4A27-A73A-7316C565901A}" src="https://github.com/user-attachments/assets/fd75fb94-1fd1-4904-8379-4996f29ff405" />
 
